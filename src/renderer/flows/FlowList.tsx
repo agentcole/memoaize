@@ -42,8 +42,8 @@ const Flow: React.FC<FlowProps> = ({ flow }) => {
       <VStack spacing={4} align="stretch">
         <HStack spacing={4}>
           <Checkbox
-            isChecked={flow.done}
-            onChange={(e) => handleUpdate({ done: e.target.checked })}
+            isChecked={flow.active}
+            onChange={(e) => handleUpdate({ active: e.target.checked })}
           />
           <FontAwesomeIcon icon={icon} />
           {isEditing ? (

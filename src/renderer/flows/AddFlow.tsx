@@ -28,7 +28,7 @@ const AddFlow: React.FC = () => {
         hasCustomInput: false,
         icon: selectedIcon,
         description: "DEMO FLOW",
-        done: false,
+        active: true,
       });
       setPromptTemplate("");
       setTitle("");

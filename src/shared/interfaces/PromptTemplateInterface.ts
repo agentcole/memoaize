@@ -6,7 +6,8 @@ export interface PromptTemplateInterface {
   icon: string;
   hasCustomInput: boolean;
   customInput?: string
-  done: boolean;
+  active: boolean;
+
 }
 
 export interface DroppedFiles {

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Box, ChakraProvider, theme } from "@chakra-ui/react";
 import LoadingOverlay from "./LoadingOverlay";
-import { FloatingButton } from "./FloatingButton";
+import { FloatingButton } from "./overlay/FloatingButton";
 
 const OverlayHandler = () => {
   const [text, setText] = useState("");

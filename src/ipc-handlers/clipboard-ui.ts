@@ -15,6 +15,9 @@ export const initClipboardUIHandler = () => {
     return clipboard.readText().trim();
   });
 
+  /**
+   * Processes the prompt
+   */
   ipcMain.handle(
     IPC_CHANNELS.PROCESS_SELECTED_TEXT,
     async (event, text: string) => {

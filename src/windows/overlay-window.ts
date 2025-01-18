@@ -41,6 +41,7 @@ export class OverlayWindowManager {
       frame: false,
       movable: false,
       minimizable: false,
+      backgroundColor: '#00FFFFFF',
       maximizable: false,
     //   closable: false,
       transparent: true,

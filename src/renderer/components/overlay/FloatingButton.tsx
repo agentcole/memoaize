@@ -1,8 +1,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import { IconButton, Box, HStack, useDisclosure } from "@chakra-ui/react";
 import { ChatIcon, SettingsIcon, StarIcon } from "@chakra-ui/icons";
-import { ProcessingOverlay } from "./ProcessingOverlay";
-import FlowIconList from "../flows/FlowIconList";
+import { ProcessingOverlay } from "../ProcessingOverlay";
+import FlowIconList from "../../flows/FlowIconList";
 
 interface FloatingButtonProps {
   text: string;
