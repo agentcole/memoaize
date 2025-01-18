@@ -9,7 +9,7 @@ interface TextSectionProps {
   onCopy: (content: string) => void;
 }
 
-export const TextSection: React.FC<TextSectionProps> = ({ title, content, onCopy }) => (
+ const TextSection: React.FC<TextSectionProps> = ({ title, content, onCopy }) => (
   <Box>
     <HStack justify="space-between" mb={1}>
       <Text fontSize="sm" color="gray.500">{title}</Text>
@@ -36,3 +36,4 @@ export const TextSection: React.FC<TextSectionProps> = ({ title, content, onCopy
   </Box>
 );
 
+export default TextSection;

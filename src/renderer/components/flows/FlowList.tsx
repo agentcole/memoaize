@@ -1,7 +1,7 @@
 // FlowList.tsx
 import React, { useState, useCallback } from "react";
-import { useFlows } from "../contexts/FlowsContext";
-import { PromptTemplateInterface } from "../../shared/interfaces/PromptTemplateInterface";
+import { useFlows } from "../../contexts/FlowsContext";
+import { PromptTemplateInterface } from "../../../shared/interfaces/PromptTemplateInterface";
 import { Box, Checkbox, Input, Button, VStack, HStack, Text, Textarea } from "@chakra-ui/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { iconPalette } from "./icons";

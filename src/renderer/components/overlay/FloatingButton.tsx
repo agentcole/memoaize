@@ -1,8 +1,11 @@
+// FloatingButton.tsx
 import React, { useState, useRef, useEffect } from "react";
 import { IconButton, Box, HStack, useDisclosure } from "@chakra-ui/react";
-import { ChatIcon, SettingsIcon, StarIcon } from "@chakra-ui/icons";
-import { ProcessingOverlay } from "../ProcessingOverlay";
-import FlowIconList from "../../flows/FlowIconList";
+import { SettingsIcon, ChevronRightIcon } from "@chakra-ui/icons";
+import { useFlows } from "../../contexts/FlowsContext";
+import { ProcessingOverlay } from "./ProcessingOverlay";
+import { ActivePromptList } from "./ActivePromptList";
+import { PromptTemplateInterface } from "../../../shared/interfaces/PromptTemplateInterface";
 
 interface FloatingButtonProps {
   text: string;
@@ -14,36 +17,33 @@ export const FloatingButton: React.FC<FloatingButtonProps> = ({
   onProcess,
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const {
-    isOpen: isHovered,
-    onOpen: onHoverStart,
-    onClose: onHoverEnd,
-  } = useDisclosure();
-  const mousePositionRef = useRef({ x: 0, y: 0 });
+  const { isOpen: isHovered, onOpen: onHoverStart, onClose: onHoverEnd } = useDisclosure();
+  const { flows } = useFlows();
+  const activeFlows = flows.filter(flow => flow.active);
   const containerRef = useRef<HTMLDivElement>(null);
   const closeTimeoutRef = useRef<NodeJS.Timeout>();
 
+  // Calculate width based on active flows
+  const getWindowWidth = () => {
+    if (isExpanded) return 400;
+    if (isHovered) return Math.min(36 + (activeFlows.length + 1) * 40, 400); // +1 for expand button
+    return 36;
+  };
 
   // Handle window resize
   useEffect(() => {
-    const resizeWindow = async (width: number, height: number) => {
+    const resizeWindow = async () => {
       try {
+        const width = getWindowWidth();
+        const height = isExpanded ? 260 : 36;
         await window.electronAPI.resizeOverlay({ width, height });
       } catch (error) {
         console.error("Failed to resize window:", error);
       }
     };
 
-    if (isExpanded) {
-      
-      resizeWindow(400, 260);
-    } else if (isHovered) {
-      resizeWindow(128, 36);
-    } else {
-      resizeWindow(36, 36);
-    }
-  }, [isExpanded, isHovered]);
-
+    resizeWindow();
+  }, [isExpanded, isHovered, activeFlows.length]);
 
   const startTimeout = () => {
     closeTimeoutRef.current = setTimeout(async () => {
@@ -56,50 +56,32 @@ export const FloatingButton: React.FC<FloatingButtonProps> = ({
       }
     }, 500);
   };
-  
 
-  const handleMouseEnter = (event: React.MouseEvent) => {
-    // Clear any pending close timeouts when mouse enters the window
+  const handleMouseEnter = () => {
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
-      closeTimeoutRef.current = undefined;
     }
-
-    mousePositionRef.current = { x: event.clientX, y: event.clientY };
     onHoverStart();
   };
 
-  const handleMouseLeave = async (event: React.MouseEvent) => {
-    const container = containerRef.current?.getBoundingClientRect();
-    if (!container) return;
-
-    // Start close timeout when mouse leaves the window
-    if(!isExpanded) {
-      startTimeout(); // Close after 2 seconds of mouse being outside the window
-
+  const handleMouseLeave = () => {
+    if (!isExpanded) {
+      startTimeout();
     }
   };
 
-  const handleIconClick = async (type: "process" | "settings" | "favorite") => {
-    if (type === "process") {
-      setIsExpanded(true);
-    } else {
-      try {
-        // await window.electronAPI.sendEvent(type);
-      } catch (error) {
-        console.error(`Failed to send ${type} event:`, error);
-      }
+  const handleExpandClick = () => {
+    setIsExpanded(true);
+  };
+
+  const handleFlowClick = async (flow: PromptTemplateInterface) => {
+    try {
+      const prompt = `${flow.promptTemplate}\n\n${text}`;
+      await window.electronAPI.processSelectedText(prompt);
+    } catch (error) {
+      console.error("Failed to process text:", error);
     }
   };
-  // Cleanup timeouts
-  useEffect(() => {
-    startTimeout();
-    return () => {
-      if (closeTimeoutRef.current) {
-        clearTimeout(closeTimeoutRef.current);
-      }
-    };
-  }, []);
 
   return (
     <Box
@@ -108,14 +90,14 @@ export const FloatingButton: React.FC<FloatingButtonProps> = ({
       onMouseLeave={handleMouseLeave}
       p={0.5}
       position="relative"
-      width={isExpanded ? "400px" : "auto"}
+      width={`${getWindowWidth()}px`}
       height={isExpanded ? "260px" : "36px"}
-      // transition="all 0.2s ease-in-out"
       overflow="hidden"
       display="flex"
       alignItems="center"
       minHeight="36px"
       maxHeight={isExpanded ? "260px" : "36px"}
+      transition="width 0.2s ease-in-out"
     >
       {isExpanded ? (
         <ProcessingOverlay
@@ -124,50 +106,17 @@ export const FloatingButton: React.FC<FloatingButtonProps> = ({
           onProcess={onProcess}
         />
       ) : (
-        <HStack
-          spacing={2}
-          p={1}
-          width="100%"
-          height="100%"
-          minHeight="36px"
-          flexShrink={0}
-          overflow="visible"
-        >
+        <HStack spacing={2} p={1} height="100%" minHeight="36px">
+          {isHovered && <ActivePromptList flows={activeFlows} onFlowClick={handleFlowClick} />}
           <IconButton
-            aria-label="Chat"
-            icon={<ChatIcon />}
-            onClick={() => handleIconClick("process")}
+            aria-label="Expand"
+            icon={<ChevronRightIcon />}
+            onClick={handleExpandClick}
             colorScheme="gray"
             size="sm"
             borderRadius="full"
             boxShadow="sm"
-            flexShrink={0}
           />
-          {isHovered && (
-            <>
-            <FlowIconList />
-              {/* <IconButton
-                aria-label="Settings"
-                icon={<SettingsIcon />}
-                onClick={() => handleIconClick("settings")}
-                colorScheme="gray"
-                size="sm"
-                borderRadius="full"
-                boxShadow="sm"
-                flexShrink={0}
-              />
-              <IconButton
-                aria-label="Favorite"
-                icon={<StarIcon />}
-                onClick={() => handleIconClick("favorite")}
-                colorScheme="gray"
-                size="sm"
-                borderRadius="full"
-                boxShadow="sm"
-                flexShrink={0}
-              /> */}
-            </>
-          )}
         </HStack>
       )}
     </Box>

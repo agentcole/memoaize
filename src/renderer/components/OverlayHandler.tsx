@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Box, ChakraProvider, theme } from "@chakra-ui/react";
-import LoadingOverlay from "./LoadingOverlay";
 import { FloatingButton } from "./overlay/FloatingButton";
 
 const OverlayHandler = () => {
@@ -54,11 +53,6 @@ const OverlayHandler = () => {
 
   return (
     <ChakraProvider theme={theme}>
-      {/* <LoadingOverlay
-        text={text}
-        onAbort={handleAbort}
-        onProcess={handleProcess}
-      /> */}
       <FloatingButton text={text} onProcess={handleProcess} />
     </ChakraProvider>
   );

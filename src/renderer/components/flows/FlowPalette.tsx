@@ -1,8 +1,8 @@
 import React, { useState, useCallback } from "react";
 import { Box, Input, VStack, HStack, IconButton, Grid, GridItem, Text } from "@chakra-ui/react";
 import { AddIcon } from "@chakra-ui/icons";
-import { useFlows } from "../contexts/FlowsContext";
-import { PromptTemplateInterface } from "../../shared/interfaces/PromptTemplateInterface";
+import { useFlows } from "../../contexts/FlowsContext";
+import { PromptTemplateInterface } from "../../../shared/interfaces/PromptTemplateInterface";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { iconPalette } from "./icons";
 import { IconDefinition } from "@fortawesome/free-solid-svg-icons";

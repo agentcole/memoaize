@@ -6,8 +6,8 @@ const electron_window = (window as any).electronAPI;
 import SetupModal from "./components/settings/SetupModal";
 import TopMenu from "./layout/TopMenu";
 import FooterMenu from "./layout/FooterMenu";
-import AddFlow from "./flows/AddFlow";
-import FlowList from "./flows/FlowList";
+import AddFlow from "./components/flows/AddFlow";
+import FlowList from "./components/flows/FlowList";
 import { useNavigate } from "react-router-dom";
 
 export const App = () => {

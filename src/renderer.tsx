@@ -9,7 +9,7 @@ import { App } from "./renderer/App";
 
 import FlowsProvider from "./renderer/contexts/FlowsContext";
 import OverlayHandler from "./renderer/components/OverlayHandler";
-import AddFlow from "./renderer/flows/AddFlow";
+import AddFlow from "./renderer/components/flows/AddFlow";
 
 const router = createHashRouter([
   {
