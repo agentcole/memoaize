@@ -1,5 +1,6 @@
 import { Tray, Menu, app, nativeImage } from 'electron';
 import path from 'path';
+import { toggleMainWindow } from '../windows/main-window';
 
 export class TrayManager {
   private static instance: TrayManager;
@@ -22,7 +23,7 @@ export class TrayManager {
     const iconPath = path.join(__dirname, '../main/assets/icons/memoaize_500x500_tray.png');
 
     console.log(iconPath)
-    const icon = nativeImage.createFromPath(iconPath).resize({ width: 36, height: 36 });
+    const icon = nativeImage.createFromPath(iconPath).resize({ width: 32, height: 32 });
 
  
     this.tray = new Tray(icon);
@@ -43,7 +44,8 @@ export class TrayManager {
       {
         label: 'Preferences...',
         click: () => {
-          // Open preferences window
+            // Open preferences window
+            toggleMainWindow()
         }
       },
       { type: 'separator' },

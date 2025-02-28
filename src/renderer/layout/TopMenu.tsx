@@ -24,13 +24,11 @@ import {
 } from "@chakra-ui/react";
 
 import { ChevronDownIcon, SettingsIcon } from "@chakra-ui/icons";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
-interface TopMenuProps {
-  onSetupOpen: any;
-}
+const TopMenu: React.FC = () => {
+  const navigate = useNavigate();
 
-const TopMenu: React.FC<TopMenuProps> = ({ onSetupOpen }) => {
   return (
     <HStack p={4} justifyContent={"space-between"}>
       <Menu>
@@ -38,7 +36,9 @@ const TopMenu: React.FC<TopMenuProps> = ({ onSetupOpen }) => {
           Actions
         </MenuButton>
         <MenuList>
-          <NavLink to="/addFlow">Create prompt template</NavLink>
+          <MenuItem>
+            <NavLink to="/addFlow">Create prompt template</NavLink>
+          </MenuItem>
           <MenuItem>Create new flow</MenuItem>
           <MenuItem>Favorites</MenuItem>
           <MenuItem>History</MenuItem>
@@ -48,7 +48,7 @@ const TopMenu: React.FC<TopMenuProps> = ({ onSetupOpen }) => {
         <IconButton
           icon={<SettingsIcon />}
           aria-label="Settings"
-          onClick={onSetupOpen}
+          onClick={() => navigate("settings")}
         />
       </Box>
     </HStack>

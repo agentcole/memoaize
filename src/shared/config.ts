@@ -5,9 +5,15 @@ export const OLLAMA_VISION_MODEL = "llava";
 export const OLLAMA_LLM_MODEL = "llama3.1";
 export const OLLAMA_TRANSLATION_MODEL= "winkefinger/alma-13b"
 
+// openai
+export const OPENAI_MODEL = 'gpt-4o-mini';
+
 // safe storage
 export const STORAGE_NAME = 'settings.json';
+export const STORAGE_SETUP_COMPLETED = 'SETUP_COMPLETED';
 export const STORAGE_OPENAI_API_KEY = 'OPENAI_API_KEY';
+export const STORAGE_OPENAI_API_ENABLED = 'OPENAI_ENABLED';
+export const STORAGE_OLLAMA_HOST = 'OLLAMA_ADDRESS';
 
 // vectordb / lance
 export const VECTRORDB_PROMPT = "Represent this text for searching relevant informations: ";

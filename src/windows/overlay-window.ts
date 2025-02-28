@@ -41,11 +41,11 @@ export class OverlayWindowManager {
       frame: false,
       movable: false,
       minimizable: false,
-      backgroundColor: '#00FFFFFF',
       maximizable: false,
     //   closable: false,
       transparent: true,
       alwaysOnTop: true,
+      hiddenInMissionControl: true,
       skipTaskbar: true,
       x: adjustedX,
       y: adjustedY,
@@ -106,5 +106,10 @@ export class OverlayWindowManager {
     }
 
     this.overlayWindow.setBounds(newBounds, true);
+  }
+
+  public focusOverlay() {
+    console.log('FOCUS');
+    this.overlayWindow.setFocusable(true);
   }
 }

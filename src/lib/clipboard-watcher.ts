@@ -19,13 +19,15 @@ export const initClipboardWatcher = (mainWindow: BrowserWindow) => {
       
       const overlayWindow = overlayManager.getOverlayWindow();
       if (!overlayWindow) {
+        // close main window
+        mainWindow.hide();
         overlayManager.createOverlayWindow();
       } else {
         overlayWindow.showInactive(); // Show without focus
         overlayWindow.webContents.send('window-show');
       }
     }
-  }, 500);
+  }, 250);
 
   // Register global shortcut
   globalShortcut.register("CommandOrControl+G", () => {
@@ -52,4 +54,4 @@ export const clearWatchers = () => {
   if (clipboardWatchdog) {
     clearInterval(clipboardWatchdog);
   }
-};
+}

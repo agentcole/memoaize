@@ -21,8 +21,8 @@ export const createMainWindow = async (): Promise<BrowserWindow> => {
   });
 
   mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
-  
-  if (process.env.NODE_ENV === 'development') {
+
+  if (process.env.NODE_ENV === "development") {
     mainWindow.webContents.openDevTools();
     showMainWindow();
   }
@@ -44,4 +44,9 @@ export const showMainWindow = () => {
 
 export const hideMainWindow = () => {
   mainWindow?.hide();
+};
+
+export const toggleMainWindow = () => {
+  if (mainWindow.isVisible()) hideMainWindow();
+  else showMainWindow();
 };

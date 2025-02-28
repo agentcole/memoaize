@@ -1,3 +1,5 @@
+export type DisplayMode = "icon" | "text" | "both";
+
 export interface PromptTemplateInterface {
   id: number;
   title: string;
@@ -5,9 +7,11 @@ export interface PromptTemplateInterface {
   description: string;
   icon: string;
   hasCustomInput: boolean;
-  customInput?: string
+  customInput?: string;
   active: boolean;
-
+  autoPaste?: boolean;    // Option to automatically paste result to clipboard
+  useStream?: boolean;    // Option to stream output directly to focused input
+  displayMode?: DisplayMode; // How to display this prompt in the UI (defaults to "icon" if not specified)
 }
 
 export interface DroppedFiles {

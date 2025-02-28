@@ -1,5 +1,5 @@
 //ProcessingOverlay.tsx
-import React, { FC, useCallback, useState, useRef } from 'react';
+import React, { FC, useCallback, useState, useRef, useEffect } from 'react';
 import {
   Box,
   Input,
@@ -29,6 +29,60 @@ export const ProcessingOverlay: FC<ProcessingOverlayProps> = ({
   const [customPrompt, setCustomPrompt] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const lastInteractionRef = useRef<number>(Date.now());
+  const autoCloseTimeoutRef = useRef<NodeJS.Timeout>();
+
+  // Set up auto-close functionality
+  useEffect(() => {
+    // Start the auto-close timeout when component mounts
+    startAutoCloseTimeout();
+
+    // Set up event listeners to track interaction
+    const trackInteraction = () => {
+      lastInteractionRef.current = Date.now();
+      // Reset the auto-close timeout whenever there's interaction
+      startAutoCloseTimeout();
+    };
+
+    // Add event listeners for mouse and keyboard interactions
+    const container = ref.current;
+    if (container) {
+      container.addEventListener('mousemove', trackInteraction);
+      container.addEventListener('click', trackInteraction);
+      container.addEventListener('keydown', trackInteraction);
+    }
+
+    // Clean up event listeners on unmount
+    return () => {
+      if (container) {
+        container.removeEventListener('mousemove', trackInteraction);
+        container.removeEventListener('click', trackInteraction);
+        container.removeEventListener('keydown', trackInteraction);
+      }
+      
+      if (autoCloseTimeoutRef.current) {
+        clearTimeout(autoCloseTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  const startAutoCloseTimeout = () => {
+    // Clear any existing timeout
+    if (autoCloseTimeoutRef.current) {
+      clearTimeout(autoCloseTimeoutRef.current);
+    }
+
+    // Only set the auto-close timeout if not loading
+    if (!isLoading) {
+      // Set a new timeout for auto-close (after 3 seconds of inactivity)
+      autoCloseTimeoutRef.current = setTimeout(() => {
+        // Only close if there's been no interaction in the last 3 seconds
+        if (Date.now() - lastInteractionRef.current >= 3000) {
+          handleClose();
+        }
+      }, 3000);
+    }
+  };
 
   useOutsideClick({
     ref: ref,
@@ -41,16 +95,24 @@ export const ProcessingOverlay: FC<ProcessingOverlayProps> = ({
 
   const handleCustomPrompt = async () => {
     if (!customPrompt.trim()) return;
+    lastInteractionRef.current = Date.now();
     setIsLoading(true);
+    
+    // Clear the auto-close timeout when processing starts
+    if (autoCloseTimeoutRef.current) {
+      clearTimeout(autoCloseTimeoutRef.current);
+    }
     
     try {
       const prompt = `${customPrompt}\n\n${text}`;
-      await window.electronAPI.processSelectedText(prompt);
+      // await window.electronAPI.processSelectedText(prompt);
       await onProcess(prompt);
     } catch (error) {
       console.error('Failed to process text:', error);
     } finally {
       setIsLoading(false);
+      // Restart the auto-close timeout when processing completes
+      startAutoCloseTimeout();
     }
   };
 
