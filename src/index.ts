@@ -1,4 +1,10 @@
-import { app, BrowserWindow, globalShortcut, ipcMain } from "electron";
+import {
+  app,
+  BrowserWindow,
+  globalShortcut,
+  ipcMain,
+  nativeImage,
+} from "electron";
 import { initSettingsHandle } from "./ipc-handlers/settings";
 import { initFlowHandler } from "./ipc-handlers/flows";
 import { initClipboardWatcher } from "./lib/clipboard-watcher";
@@ -12,7 +18,7 @@ import {
   createLoadingWindow,
 } from "./windows/loading-window";
 import { initMemosHandler } from "./ipc-handlers/memos";
-import { createTextStreamUtils, TextStreamUtils } from "./lib/utils/textstream";
+import path from "path";
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (require("electron-squirrel-startup")) {
@@ -22,24 +28,24 @@ if (require("electron-squirrel-startup")) {
 let mainWindow: BrowserWindow;
 
 const initApp = async () => {
+  // MacOS specific
+  const iconPath = path.join(__dirname, "../main/assets/icons/icon.icns");
+  const icon = nativeImage.createFromPath(iconPath);
+  app.dock.setIcon(icon);
+
   // Initialize tray
   TrayManager.getInstance();
   // Main Window
   mainWindow = await createMainWindow();
   // Loading indication
   await createLoadingWindow();
-  // const textstreamer = createTextStreamUtils();
 
-  // setTimeout(() => {
-  //   textstreamer.simulateTyping("this is a very good test", 100)
-  // }, 10000)
   // Initialize all handlers and watchers
   initClipboardUIHandler();
   initSettingsHandle();
   initFlowHandler();
   initMemosHandler();
   initClipboardWatcher(mainWindow);
- 
 };
 
 app.on("ready", initApp);

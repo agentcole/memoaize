@@ -19,10 +19,9 @@ export class TrayManager {
 
   private createTray() {
     // Create a default icon for the tray
-    // TODO: check for prod!!!
-    const iconPath = path.join(__dirname, '../main/assets/icons/memoaize_500x500_tray.png');
+    // Use llamaprompt.png as the icon
+    const iconPath = path.join(__dirname, '../main/assets/icons/llamaprompt.png');
 
-    console.log(iconPath)
     const icon = nativeImage.createFromPath(iconPath).resize({ width: 32, height: 32 });
 
  

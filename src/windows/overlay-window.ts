@@ -1,4 +1,5 @@
-import { BrowserWindow, screen } from "electron";
+import { BrowserWindow, screen, nativeImage } from "electron";
+import path from "path";
 
 declare const MAIN_WINDOW_WEBPACK_ENTRY: string;
 declare const MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY: string;
@@ -21,6 +22,10 @@ export class OverlayWindowManager {
       this.overlayWindow.close();
       this.overlayWindow = null;
     }
+
+    // Set app icon
+    const iconPath = path.join(__dirname, '../assets/icons/llamaprompt.png');
+    const icon = nativeImage.createFromPath(iconPath);
 
     const { x, y } = screen.getCursorScreenPoint();
     const primaryDisplay = screen.getPrimaryDisplay();
@@ -50,6 +55,7 @@ export class OverlayWindowManager {
       x: adjustedX,
       y: adjustedY,
       focusable: false, // Prevent focus
+      icon, // Set the app icon
       webPreferences: {
         preload: MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY,
         contextIsolation: true,
@@ -63,8 +69,11 @@ export class OverlayWindowManager {
 
     // Show window without focusing
     this.overlayWindow.once("ready-to-show", () => {
-      this.overlayWindow?.showInactive();
-      this.overlayWindow?.webContents.send("window-show");
+      if (this.overlayWindow) {
+        this.overlayWindow.setFocusable(false); // Ensure it's not focusable
+        this.overlayWindow.showInactive();
+        this.overlayWindow.webContents.send("window-show");
+      }
     });
 
     return this.overlayWindow;
@@ -110,6 +119,15 @@ export class OverlayWindowManager {
 
   public focusOverlay() {
     console.log('FOCUS');
-    this.overlayWindow.setFocusable(true);
+    if (this.overlayWindow) {
+      this.overlayWindow.setFocusable(true);
+      // // Reset back to non-focusable after a short delay to prevent accidentally
+      // // stealing focus in the future
+      // setTimeout(() => {
+      //   if (this.overlayWindow) {
+      //     this.overlayWindow.setFocusable(false);
+      //   }
+      // }, 100);
+    }
   }
 }

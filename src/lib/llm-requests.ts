@@ -1,6 +1,6 @@
 import axios from "axios";
 import OpenAI from "openai";
-import { OPENAI_MODEL } from "../shared/config";
+import { OPENAI_MODEL, STORAGE_OPENAI_API_KEY } from "../shared/config";
 import SafeElectronStore from "./db/safe-store";
 import { ChatOpenAI } from "@langchain/openai";
 
@@ -29,7 +29,7 @@ export const openaiRequest = async (
 ): Promise<string> => {
     const parser = new StringOutputParser();
     const store = SafeElectronStore.getInstance();
-    const apikey = store.get('OPENAI_API_KEY');
+    const apikey = store.get(STORAGE_OPENAI_API_KEY);
   
     // Configure streaming if requested
     const model = new ChatOpenAI({

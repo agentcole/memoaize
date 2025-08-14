@@ -1,6 +1,7 @@
 import axios from "axios";
 import fs from "fs";
-import { OLLAMA_HOST, OLLAMA_LLM_MODEL, OLLAMA_TRANSLATION_MODEL, OLLAMA_VISION_MODEL } from "../shared/config";
+import { OLLAMA_HOST, OLLAMA_LLM_MODEL, OLLAMA_TRANSLATION_MODEL, OLLAMA_VISION_MODEL, STORAGE_OLLAMA_HOST } from "../shared/config";
+import SafeElectronStore from "./db/safe-store";
 
 
 interface OllamaRequestOptions {
@@ -35,7 +36,10 @@ async function ollamaRequest(
     stream: options.stream,
   };
 
-  const url = `${OLLAMA_HOST}/api/generate`;
+  const store = SafeElectronStore.getInstance();
+  const ollamaCustom = store.get(STORAGE_OLLAMA_HOST);
+
+  const url = `${ollamaCustom || OLLAMA_HOST}/api/generate`;
   const requestOptions = {
     ...defaultOptions,
     ...options,

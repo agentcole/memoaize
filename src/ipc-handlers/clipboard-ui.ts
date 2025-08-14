@@ -1,4 +1,4 @@
-import { ipcMain, clipboard, BrowserWindow } from "electron";
+import { ipcMain, clipboard, BrowserWindow, app } from "electron";
 import { IPC_CHANNELS } from "../shared/ipc-constants";
 import { OverlayWindowManager } from "../windows/overlay-window";
 import {
@@ -85,6 +85,8 @@ export const initClipboardUIHandler = () => {
           // Write result to clipboard
           clipboard.writeText(result);
           //
+                // defocus fix
+      app.hide()
           textstreamer.streamTextToCurrentInput(result)
 
           // Update last clipboard content to prevent re-trigger

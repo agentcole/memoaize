@@ -17,6 +17,7 @@ const config: ForgeConfig = {
     asar: {
       unpack: '**/node_modules/**'
     },
+    icon: './src/assets/icons/icon',
   },
   rebuildConfig: {},
   makers: [new MakerSquirrel({}), new MakerZIP({}, ['darwin']), new MakerRpm({}), new MakerDeb({})],

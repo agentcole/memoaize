@@ -21,8 +21,12 @@ export const initClipboardWatcher = (mainWindow: BrowserWindow) => {
       if (!overlayWindow) {
         // close main window
         mainWindow.hide();
-        overlayManager.createOverlayWindow();
+        // Create overlay without stealing focus
+        const newOverlay = overlayManager.createOverlayWindow();
+        newOverlay.setFocusable(false); // Ensure it's not focusable
+        newOverlay.showInactive(); // Show without focus
       } else {
+        overlayWindow.setFocusable(false); // Ensure it's not focusable
         overlayWindow.showInactive(); // Show without focus
         overlayWindow.webContents.send('window-show');
       }
@@ -35,8 +39,11 @@ export const initClipboardWatcher = (mainWindow: BrowserWindow) => {
 
     const overlayWindow = overlayManager.getOverlayWindow();
     if (!overlayWindow) {
-      overlayManager.createOverlayWindow();
+      const newOverlay = overlayManager.createOverlayWindow();
+      newOverlay.setFocusable(false); // Ensure it's not focusable
+      newOverlay.showInactive(); // Show without focus
     } else {
+      overlayWindow.setFocusable(false); // Ensure it's not focusable
       overlayWindow.showInactive(); // Show without focus
     }
   });

@@ -31,19 +31,11 @@ const TopMenu: React.FC = () => {
 
   return (
     <HStack p={4} justifyContent={"space-between"}>
-      <Menu>
-        <MenuButton as={Button} rightIcon={<ChevronDownIcon />}>
-          Actions
-        </MenuButton>
-        <MenuList>
-          <MenuItem>
-            <NavLink to="/addFlow">Create prompt template</NavLink>
-          </MenuItem>
-          <MenuItem>Create new flow</MenuItem>
-          <MenuItem>Favorites</MenuItem>
-          <MenuItem>History</MenuItem>
-        </MenuList>
-      </Menu>
+      <Box>
+        <Button>
+          <NavLink to="/addFlow">Create prompt template</NavLink>
+        </Button>
+      </Box>
       <Box>
         <IconButton
           icon={<SettingsIcon />}

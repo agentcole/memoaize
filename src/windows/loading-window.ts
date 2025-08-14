@@ -1,6 +1,7 @@
-import { BrowserWindow, screen } from "electron";
+import { BrowserWindow, screen, nativeImage } from "electron";
 import { IPC_CHANNELS } from "../shared/ipc-constants";
 import { sleep } from "../lib/utils/general";
+import path from "path";
 
 declare const MAIN_WINDOW_WEBPACK_ENTRY: string;
 declare const MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY: string;
@@ -10,6 +11,10 @@ let cursorInterval: NodeJS.Timeout | null = null;
 
 export const createLoadingWindow = async (): Promise<BrowserWindow> => {
   if (!loadingWindow) {
+    // Set app icon
+    const iconPath = path.join(__dirname, '../assets/icons/llamaprompt.png');
+    const icon = nativeImage.createFromPath(iconPath);
+    
     loadingWindow = new BrowserWindow({
       width: 24,
       height: 24,
@@ -20,6 +25,7 @@ export const createLoadingWindow = async (): Promise<BrowserWindow> => {
       skipTaskbar: true,
       autoHideMenuBar: true,
       hiddenInMissionControl: true,
+      icon, // Set the app icon
 
       webPreferences: {
         preload: MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY,
@@ -64,7 +70,7 @@ export const showLoadingWindow = () => {
 export const hideLoadingWindow =  async () => {
   if (loadingWindow) {
     completeLoading()
-    await sleep(750);
+    await sleep(500);
     loadingWindow.hide();
   }
 };
